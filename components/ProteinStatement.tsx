@@ -2,9 +2,11 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { useT } from '@/context/LanguageContext'
 
 export default function ProteinStatement() {
   const ref = useRef(null)
+  const { t } = useT()
   const inView = useInView(ref, { once: true, margin: '-40px' })
 
   return (
@@ -32,17 +34,17 @@ export default function ProteinStatement() {
           transition={{ duration: 0.8 }}
           className="font-black leading-tight tracking-[-0.02em]"
           style={{
-            fontFamily: 'Bebas Neue, Impact, sans-serif',
+            fontFamily: 'var(--font-bebas), Impact, sans-serif',
             fontSize: 'clamp(2.2rem, 5.5vw, 5.5rem)',
           }}
         >
-          <span className="text-white">1.6 – 2.2g PROTEIN PER KG BODYWEIGHT.</span>
+          <span className="text-white">{t('prot_line1')}</span>
           {' '}
           <span
             className="text-brand-neon"
             style={{ textShadow: '0 0 40px rgba(0,255,198,0.35)' }}
           >
-            THAT&apos;S THE SCIENCE.
+            {t('prot_line2')}
           </span>
         </motion.p>
         <motion.div

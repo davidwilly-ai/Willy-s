@@ -130,6 +130,7 @@ function CupVisual({ fillLevel, color }: { fillLevel: number; color: string }) {
         >
           {/* Main cream body */}
           <motion.ellipse
+            initial={false}
             cx="57" cy={creamBaseY - creamH * 0.5}
             animate={{ ry: creamH * 0.55, rx: 36 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -137,12 +138,14 @@ function CupVisual({ fillLevel, color }: { fillLevel: number; color: string }) {
           />
           {/* Left swirl bump */}
           <motion.ellipse
+            initial={false}
             cx="40" animate={{ cy: creamTopY + 2, rx: 15, ry: creamH * 0.35 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             fill={color} fillOpacity="0.88"
           />
           {/* Right peak */}
           <motion.ellipse
+            initial={false}
             cx="70" animate={{ cy: creamTopY + 3, rx: 11, ry: creamH * 0.28 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             fill={color} fillOpacity="0.75"
@@ -207,7 +210,7 @@ function QuarkTooltip({ children }: { children: React.ReactNode }) {
     <span className="relative group/qt inline-flex items-center">
       {children}
       <span className="absolute bottom-full left-0 mb-2 w-56 p-2.5 text-xs leading-relaxed rounded bg-[#1C2224] text-white/60 opacity-0 group-hover/qt:opacity-100 pointer-events-none transition-opacity duration-200 z-50 shadow-lg"
-        style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.5 }}>
+        style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.5 }}>
         Low-fat quark (Magerquark) is a high-protein German dairy product with ~15g protein per 100g and an excellent DIAAS amino acid score.
       </span>
     </span>
@@ -297,12 +300,12 @@ export default function ShakeConfigurator() {
         <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 mb-6">
           <div className="flex items-center gap-3 flex-shrink-0">
             <div className="w-5 h-px bg-brand-neon" />
-            <span className="text-brand-neon text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_label')}</span>
+            <span className="text-brand-neon text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_label')}</span>
           </div>
-          <h2 className="text-[2.5rem] md:text-[3.5rem] font-black leading-none text-white tracking-[-0.02em]" style={{ fontFamily: 'Bebas Neue, Impact, sans-serif' }}>
+          <h2 className="text-[2.5rem] md:text-[3.5rem] font-black leading-none text-white tracking-[-0.02em]" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>
             SHAKE <span className="text-brand-neon" style={{ textShadow: '0 0 16px rgba(0,255,198,0.4)' }}>CONFIGURATOR</span>
           </h2>
-          <p className="text-white/30 text-xs tracking-[0.1em] hidden md:block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_tagline')}</p>
+          <p className="text-white/30 text-xs tracking-[0.1em] hidden md:block" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_tagline')}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -310,7 +313,7 @@ export default function ShakeConfigurator() {
           <div className="grid grid-cols-2 gap-3 content-start">
             {/* Protein Type — spans both cols */}
             <div className="col-span-2 p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_protein_type')}</div>
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_protein_type')}</div>
               <div className="grid grid-cols-3 gap-2">
                 {(Object.keys(PROTEIN_TYPES) as ProteinType[]).map((type) => {
                   const pt = PROTEIN_TYPES[type]
@@ -318,7 +321,7 @@ export default function ShakeConfigurator() {
                   return (
                     <button key={type} onClick={() => handleProteinTypeChange(type)}
                       className="py-3 text-sm font-medium border transition-all duration-200 focus-visible:outline-none flex flex-col items-center gap-1"
-                      style={{ fontFamily: 'JetBrains Mono, monospace', borderColor: isActive ? pt.color : 'rgba(255,255,255,0.08)', backgroundColor: isActive ? `${pt.color}12` : 'transparent', color: isActive ? pt.color : 'rgba(255,255,255,0.40)' }}>
+                      style={{ fontFamily: 'var(--font-mono), monospace', borderColor: isActive ? pt.color : 'rgba(255,255,255,0.08)', backgroundColor: isActive ? `${pt.color}12` : 'transparent', color: isActive ? pt.color : 'rgba(255,255,255,0.40)' }}>
                       {type === 'vegan' && <span className="text-sm">🌱</span>}
                       <span className="tracking-[0.05em] uppercase font-bold">{pt.label}</span>
                       <span className="text-xs opacity-55">{pt.note}</span>
@@ -330,12 +333,12 @@ export default function ShakeConfigurator() {
 
             {/* Flavor — spans both cols */}
             <div className="col-span-2 p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_flavor')}</div>
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_flavor')}</div>
               <div className="flex flex-wrap gap-2">
                 {FLAVORS[proteinType].map((flavor) => (
                   <button key={flavor} onClick={() => setSelectedFlavor(flavor)}
                     className="px-3 py-2 text-sm font-medium tracking-[0.06em] border transition-all duration-200 focus-visible:outline-none"
-                    style={{ fontFamily: 'JetBrains Mono, monospace', borderColor: selectedFlavor === flavor ? (isVegan ? '#4ADE80' : '#FF4D4D') : 'rgba(255,255,255,0.08)', backgroundColor: selectedFlavor === flavor ? (isVegan ? '#4ADE8012' : '#FF4D4D12') : 'transparent', color: selectedFlavor === flavor ? (isVegan ? '#4ADE80' : '#FF4D4D') : 'rgba(255,255,255,0.40)' }}>
+                    style={{ fontFamily: 'var(--font-mono), monospace', borderColor: selectedFlavor === flavor ? (isVegan ? '#4ADE80' : '#FF4D4D') : 'rgba(255,255,255,0.08)', backgroundColor: selectedFlavor === flavor ? (isVegan ? '#4ADE8012' : '#FF4D4D12') : 'transparent', color: selectedFlavor === flavor ? (isVegan ? '#4ADE80' : '#FF4D4D') : 'rgba(255,255,255,0.40)' }}>
                     {flavor}
                   </button>
                 ))}
@@ -344,13 +347,13 @@ export default function ShakeConfigurator() {
 
             {/* Add-Ons — spans both cols */}
             <div className="col-span-2 p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_addons')}</div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_addons')}</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {ADD_ONS.map((addon) => (
                   <div key={addon.id} className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-white truncate">{addon.label}</div>
-                      <div className="text-xs text-white/30" style={{ fontFamily: 'JetBrains Mono, monospace' }}>+{addon.price.toFixed(2)}€</div>
+                      <div className="text-sm font-semibold text-white">{addon.label}</div>
+                      <div className="text-xs text-white/30" style={{ fontFamily: 'var(--font-mono), monospace' }}>+{addon.price.toFixed(2)}€</div>
                     </div>
                     <Toggle checked={addOns[addon.id]} onChange={() => toggleAddOn(addon.id)} color="#FF4D4D" />
                   </div>
@@ -360,12 +363,12 @@ export default function ShakeConfigurator() {
 
             {/* Liquid */}
             <div className="p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_liquid')}</div>
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_liquid')}</div>
               <div className="space-y-1.5">
                 {LIQUIDS.map((liq) => (
                   <button key={liq.id} onClick={() => setLiquid(liq.id)}
                     className={`w-full px-3 py-2 text-sm font-medium tracking-[0.06em] uppercase border transition-all duration-200 focus-visible:outline-none text-left ${liquid === liq.id ? 'border-brand-neon bg-brand-neon/10 text-brand-neon' : 'border-brand-border text-white/40 hover:border-white/20 hover:text-white/60'}`}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                    style={{ fontFamily: 'var(--font-mono), monospace' }}>
                     {liq.label}
                   </button>
                 ))}
@@ -375,24 +378,24 @@ export default function ShakeConfigurator() {
             {/* Consistency + Scoops stacked */}
             <div className="flex flex-col gap-3">
               <div className="p-4 bg-brand-surface">
-                <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_consistency')}</div>
+                <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_consistency')}</div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(['thin', 'thick'] as const).map((th) => (
                     <button key={th} onClick={() => setThickness(th)}
                       className={`py-2 text-xs font-medium tracking-[0.1em] uppercase border transition-all duration-200 focus-visible:outline-none ${thickness === th ? 'border-brand-red bg-brand-red/10 text-brand-red' : 'border-brand-border text-white/40 hover:border-white/20 hover:text-white/60'}`}
-                      style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      style={{ fontFamily: 'var(--font-mono), monospace' }}>
                       {th === 'thin' ? t('conf_thin') : t('conf_thick')}
                     </button>
                   ))}
                 </div>
               </div>
               <div className="p-4 bg-brand-surface flex-1">
-                <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_extra_scoops')}</div>
+                <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_extra_scoops')}</div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setExtraScoops(Math.max(0, extraScoops - 1))} className="w-9 h-9 border border-brand-border text-white/50 hover:border-brand-red hover:text-brand-red transition-colors duration-200 flex items-center justify-center text-base focus-visible:outline-none">−</button>
                   <div className="flex-1 text-center">
-                    <span className="text-2xl font-black text-white" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>{extraScoops}</span>
-                    <div className="text-xs text-white/25 leading-none" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_extra_scoops_label')}</div>
+                    <span className="text-2xl font-black text-white" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>{extraScoops}</span>
+                    <div className="text-xs text-white/25 leading-none" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_extra_scoops_label')}</div>
                   </div>
                   <button onClick={() => setExtraScoops(Math.min(4, extraScoops + 1))} className="w-9 h-9 border border-brand-border text-white/50 hover:border-brand-neon hover:text-brand-neon transition-colors duration-200 flex items-center justify-center text-base focus-visible:outline-none">+</button>
                 </div>
@@ -408,8 +411,8 @@ export default function ShakeConfigurator() {
             </div>
             <AnimatePresence mode="wait">
               <motion.div key={shakeName + selectedFlavor + proteinType} initial={{ opacity: 0, y: 6, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.95 }} transition={{ duration: 0.25 }} className="text-center">
-                <div className="text-base font-bold leading-tight max-w-[200px] mx-auto" style={{ fontFamily: 'Inter, sans-serif', color: shakerColor }}>{shakeName}</div>
-                <div className="text-xs text-white/20 tracking-[0.25em] mt-1.5" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_your_shake')}</div>
+                <div className="text-base font-bold leading-tight max-w-[200px] mx-auto" style={{ fontFamily: 'var(--font-body), sans-serif', color: shakerColor }}>{shakeName}</div>
+                <div className="text-xs text-white/20 tracking-[0.25em] mt-1.5" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_your_shake')}</div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -418,9 +421,9 @@ export default function ShakeConfigurator() {
           <div className="space-y-3">
             {/* Stack summary */}
             <div className="p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_your_stack')}</div>
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_your_stack')}</div>
               <div className="space-y-1.5 mb-3">
-                <div className="text-xs text-brand-neon/55 tracking-[0.15em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_base_included')}</div>
+                <div className="text-xs text-brand-neon/55 tracking-[0.15em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_base_included')}</div>
                 {[{ text: '500g low-fat quark', tooltip: true }, { text: `1 Scoop ${PROTEIN_TYPES[proteinType].label} (30g)`, tooltip: false }].map((item) => (
                   <div key={item.text} className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-brand-neon flex-shrink-0" />
@@ -438,7 +441,7 @@ export default function ShakeConfigurator() {
               </div>
               {Object.entries(addOns).some(([, v]) => v) && (
                 <div className="space-y-1.5 mb-3">
-                  <div className="text-xs text-brand-red/55 tracking-[0.15em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_addons_label')}</div>
+                  <div className="text-xs text-brand-red/55 tracking-[0.15em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_addons_label')}</div>
                   {ADD_ONS.filter((a) => addOns[a.id]).map((addon) => (
                     <div key={addon.id} className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-brand-red flex-shrink-0" /><span className="text-white/60 text-sm">{addon.label}</span></div>
                   ))}
@@ -454,7 +457,7 @@ export default function ShakeConfigurator() {
 
             {/* Live macros */}
             <div className="p-4 bg-brand-surface">
-              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_live_macros')}</div>
+              <div className="text-xs tracking-[0.3em] text-white/35 uppercase mb-3" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_live_macros')}</div>
               <div className="space-y-2.5">
                 {[
                   { label: 'Protein', value: macros.protein, unit: 'g', color: '#00FFC6', max: 150 },
@@ -464,9 +467,9 @@ export default function ShakeConfigurator() {
                 ].map((macro) => (
                   <div key={macro.label}>
                     <div className="flex justify-between mb-1">
-                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{macro.label}</span>
+                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>{macro.label}</span>
                       <AnimatePresence mode="wait">
-                        <motion.span key={macro.value} initial={{ opacity: 0, y: -2 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 2 }} transition={{ duration: 0.15 }} className="text-sm font-bold" style={{ color: macro.color, fontFamily: 'JetBrains Mono, monospace' }}>{macro.value}{macro.unit}</motion.span>
+                        <motion.span key={macro.value} initial={{ opacity: 0, y: -2 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 2 }} transition={{ duration: 0.15 }} className="text-sm font-bold" style={{ color: macro.color, fontFamily: 'var(--font-mono), monospace' }}>{macro.value}{macro.unit}</motion.span>
                       </AnimatePresence>
                     </div>
                     <div className="h-1.5 bg-brand-border rounded-full overflow-hidden">
@@ -479,14 +482,14 @@ export default function ShakeConfigurator() {
 
             {/* Price + Order */}
             <div className="p-4 bg-brand-red/10 border border-brand-red/30">
-              <div className="text-xs tracking-[0.25em] text-brand-red/60 uppercase mb-1" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{t('conf_total_price')}</div>
+              <div className="text-xs tracking-[0.25em] text-brand-red/60 uppercase mb-1" style={{ fontFamily: 'var(--font-mono), monospace' }}>{t('conf_total_price')}</div>
               <AnimatePresence mode="wait">
                 <motion.div key={price.toFixed(2)} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.2 }} className="flex items-end gap-1">
-                  <span className="text-5xl font-black text-white" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>{price.toFixed(2)}</span>
-                  <span className="text-2xl text-brand-red mb-1" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>€</span>
+                  <span className="text-5xl font-black text-white" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>{price.toFixed(2)}</span>
+                  <span className="text-2xl text-brand-red mb-1" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>€</span>
                 </motion.div>
               </AnimatePresence>
-              <button className="mt-3 w-full py-3 bg-brand-red text-white font-bold tracking-[0.2em] uppercase text-xs btn-primary clip-corner focus-visible:outline-none focus-visible:shadow-neon-red" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <button className="mt-3 w-full py-3 bg-brand-red text-white font-bold tracking-[0.2em] uppercase text-xs btn-primary clip-corner focus-visible:outline-none focus-visible:shadow-neon-red" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {t('conf_order')} {shakeName}
               </button>
             </div>

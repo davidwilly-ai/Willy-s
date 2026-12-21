@@ -1,110 +1,76 @@
 'use client'
 
-import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useT } from '@/context/LanguageContext'
+import { saveConsent, useConsent } from '@/lib/consent'
+
+const copy = {
+  en: {
+    title: 'Privacy',
+    body: "Willy's does not use tracking or advertising cookies. We only store your choice here. Embedded third-party content (e.g. the OpenStreetMap map) is loaded only if you allow it.",
+    more: 'Privacy policy',
+    reject: 'Essential only',
+    accept: 'Allow external content',
+  },
+  de: {
+    title: 'Datenschutz',
+    body: 'Willy\'s setzt keine Tracking- oder Werbe-Cookies ein. Wir speichern hier nur deine Auswahl. Eingebundene Inhalte Dritter (z. B. die OpenStreetMap-Karte) werden nur geladen, wenn du das erlaubst.',
+    more: 'Datenschutzerklärung',
+    reject: 'Nur notwendige',
+    accept: 'Externe Inhalte erlauben',
+  },
+} as const
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(true)
-  const [showDetails, setShowDetails] = useState(false)
+  const consent = useConsent()
+  const { lang } = useT()
+  const c = copy[lang === 'de' ? 'de' : 'en']
 
   return (
     <AnimatePresence>
-      {visible && (
+      {consent === null && (
         <motion.div
+          role="dialog"
+          aria-label={c.title}
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6 pointer-events-none"
+          className="fixed bottom-0 left-0 right-0 z-50 p-3 md:p-6 pointer-events-none"
         >
           <div className="max-w-4xl mx-auto pointer-events-auto">
-            <div className="bg-brand-surface border border-brand-border p-5 md:p-6 relative overflow-hidden">
-              {/* Top accent */}
+            <div className="bg-brand-surface border border-brand-border p-4 md:p-6 relative overflow-hidden shadow-[0_-8px_40px_rgba(0,0,0,0.6),0_0_24px_rgba(255,77,77,0.08)]">
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-red via-brand-neon to-brand-red" />
-
-              {/* Corner decorations */}
-              <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-brand-red/50" />
-              <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-brand-neon/50" />
-
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-                {/* Icon + text */}
-                <div className="flex items-start gap-3 flex-1">
-                  <span className="text-xl mt-0.5 flex-shrink-0">🍪</span>
-                  <div>
-                    <div
-                      className="text-xs font-bold text-white mb-1 tracking-[0.1em] uppercase"
-                      style={{ fontFamily: 'JetBrains Mono, monospace' }}
-                    >
-                      Cookie Notice
-                    </div>
-                    <p className="text-white/50 text-xs leading-relaxed max-w-xl">
-                      We use cookies to enhance your experience, analyze site traffic, and serve personalized content.
-                      By clicking &quot;Accept All&quot;, you consent to our use of cookies.{' '}
-                      <button
-                        onClick={() => setShowDetails(!showDetails)}
-                        className="text-brand-neon hover:underline focus-visible:outline-none"
-                      >
-                        {showDetails ? 'Hide details' : 'Learn more'}
-                      </button>
-                    </p>
-
-                    {/* Details */}
-                    <AnimatePresence>
-                      {showDetails && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="mt-3 pt-3 border-t border-brand-border grid grid-cols-3 gap-3">
-                            {[
-                              { type: 'Essential', desc: 'Required for basic functionality', required: true },
-                              { type: 'Analytics', desc: 'Helps us improve the experience', required: false },
-                              { type: 'Marketing', desc: 'Personalized content & ads', required: false },
-                            ].map((cookie) => (
-                              <div key={cookie.type} className="space-y-1">
-                                <div
-                                  className="text-[9px] font-bold tracking-[0.15em] uppercase"
-                                  style={{
-                                    fontFamily: 'JetBrains Mono, monospace',
-                                    color: cookie.required ? '#00FFC6' : 'rgba(255,255,255,0.5)',
-                                  }}
-                                >
-                                  {cookie.type}
-                                  {cookie.required && ' ✓'}
-                                </div>
-                                <div
-                                  className="text-[9px] text-white/25"
-                                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
-                                >
-                                  {cookie.desc}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+              <div className="flex flex-col md:flex-row md:items-center gap-4">
+                <div className="flex-1">
+                  <div
+                    className="text-xs font-bold text-white mb-1 tracking-[0.1em] uppercase"
+                    style={{ fontFamily: 'var(--font-mono), monospace' }}
+                  >
+                    {c.title}
                   </div>
+                  <p className="text-white/65 text-xs leading-relaxed max-w-xl">
+                    {c.body}{' '}
+                    <Link href="/datenschutz" className="text-brand-neon underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none">
+                      {c.more}
+                    </Link>
+                  </p>
                 </div>
-
-                {/* Buttons */}
                 <div className="flex items-center gap-3 flex-shrink-0">
                   <button
-                    onClick={() => setVisible(false)}
-                    className="px-4 py-2 text-[10px] font-bold tracking-[0.15em] uppercase text-white/40 border border-brand-border hover:border-white/20 hover:text-white/60 transition-colors duration-200 focus-visible:outline-none"
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    onClick={() => saveConsent(false)}
+                    className="px-4 py-2.5 text-[11px] font-bold tracking-[0.12em] uppercase text-white/70 border border-white/20 hover:border-white/40 hover:text-white active:scale-[0.97] transition-[color,border-color,transform] duration-200 focus-visible:outline-none focus-visible:border-brand-neon"
+                    style={{ fontFamily: 'var(--font-mono), monospace' }}
                   >
-                    Reject
+                    {c.reject}
                   </button>
                   <button
-                    onClick={() => setVisible(false)}
-                    className="px-5 py-2 bg-brand-neon text-black text-[10px] font-black tracking-[0.15em] uppercase btn-primary focus-visible:outline-none focus-visible:shadow-neon-green"
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    onClick={() => saveConsent(true)}
+                    className="px-4 py-2.5 bg-brand-neon text-black text-[11px] font-black tracking-[0.12em] uppercase hover:brightness-110 active:scale-[0.97] transition-[filter,transform] duration-200 focus-visible:outline-none focus-visible:shadow-neon-green"
+                    style={{ fontFamily: 'var(--font-mono), monospace' }}
                   >
-                    Accept All
+                    {c.accept}
                   </button>
                 </div>
               </div>

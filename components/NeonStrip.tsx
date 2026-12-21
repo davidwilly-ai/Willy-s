@@ -40,7 +40,7 @@ export default function NeonStrip() {
                   ? 'neon-sign-green'
                   : 'text-white/10'
               }`}
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               {phrase.text}
             </span>

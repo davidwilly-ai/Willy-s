@@ -53,7 +53,7 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
           <div className="w-8 h-px" style={{ backgroundColor: shake.accentColor }} />
           <span
             className="text-xs tracking-[0.4em] uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace', color: shake.accentColor }}
+            style={{ fontFamily: 'var(--font-mono), monospace', color: shake.accentColor }}
           >
             {String(index + 1).padStart(2, '0')} / SIGNATURE STACK
           </span>
@@ -70,7 +70,7 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
           >
             <div
               className="font-black leading-none tracking-[-0.02em] text-white mb-6"
-              style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', fontSize: 'clamp(4rem, 8vw, 9rem)' }}
+              style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', fontSize: 'clamp(4rem, 8vw, 9rem)' }}
             >
               {shake.name.map((part, i) => (
                 <span key={i}>
@@ -87,13 +87,13 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
             <div className="flex items-center gap-4 mb-8">
               <span
                 className="text-lg tracking-[0.25em]"
-                style={{ fontFamily: 'JetBrains Mono, monospace', color: shake.accentColor }}
+                style={{ fontFamily: 'var(--font-mono), monospace', color: shake.accentColor }}
               >
                 {shake.macros.protein}g PROTEIN
               </span>
               <span
                 className="text-xs tracking-[0.1em] text-white/30"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 {shake.flavor}
               </span>
@@ -110,7 +110,7 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
                 >
                   <span className="text-xl w-8 text-center">{ing.icon}</span>
                   <span className="text-white/75 text-sm font-medium flex-1">{ing.label}</span>
-                  <span className="text-white/25 text-xs tracking-[0.1em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="text-white/25 text-xs tracking-[0.1em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                     {ing.note}
                   </span>
                 </motion.div>
@@ -130,19 +130,19 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
               }}
             >
               <div>
-                <div className="text-xs tracking-[0.3em] text-white/30 uppercase mb-1" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <div className="text-xs tracking-[0.3em] text-white/30 uppercase mb-1" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   Daily Cost
                 </div>
                 <div className="flex items-end gap-1">
                   <span
                     className="text-6xl font-black text-white"
-                    style={{ fontFamily: 'Bebas Neue, sans-serif', textShadow: `0 0 30px ${shake.accentColor}40` }}
+                    style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', textShadow: `0 0 30px ${shake.accentColor}40` }}
                   >
                     {shake.pricePerDay.toFixed(2)}
                   </span>
-                  <span className="text-2xl mb-2" style={{ fontFamily: 'Bebas Neue, sans-serif', color: shake.accentColor }}>€</span>
+                  <span className="text-2xl mb-2" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', color: shake.accentColor }}>€</span>
                 </div>
-                <div className="text-[9px] tracking-[0.2em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace', color: `${shake.accentColor}B3` }}>
+                <div className="text-[9px] tracking-[0.2em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace', color: `${shake.accentColor}B3` }}>
                   Best value per serving
                 </div>
               </div>
@@ -179,7 +179,7 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
             >
               <div
                 className="px-3 py-1.5 text-[10px] font-black tracking-[0.15em] text-black"
-                style={{ fontFamily: 'JetBrains Mono, monospace', backgroundColor: shake.accentColor }}
+                style={{ fontFamily: 'var(--font-mono), monospace', backgroundColor: shake.accentColor }}
               >
                 {shake.pricePerDay.toFixed(2)}€ / DAY
               </div>
@@ -200,7 +200,7 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
             >
               <div
                 className="text-xs tracking-[0.35em] text-white/30 uppercase mb-7"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 Nutrition Facts / per Serving
               </div>
@@ -213,10 +213,10 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
                     className="space-y-1.5"
                   >
                     <div className="flex justify-between items-center">
-                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                         {item.label}
                       </span>
-                      <span className="text-base font-black" style={{ color: item.color, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <span className="text-base font-black" style={{ color: item.color, fontFamily: 'var(--font-mono), monospace' }}>
                         {item.value}<span className="text-xs ml-0.5 opacity-60 font-normal">{item.unit}</span>
                       </span>
                     </div>
@@ -234,13 +234,13 @@ function ShakeHero({ shake, index }: { shake: ShakeDef; index: number }) {
               </div>
               <div className="my-6 border-t" style={{ borderColor: '#1E2628' }} />
               <div className="flex justify-between items-center">
-                <span className="text-xs tracking-[0.15em] text-white/30 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <span className="text-xs tracking-[0.15em] text-white/30 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   Total Protein
                 </span>
                 <span
                   className="text-3xl font-black"
                   style={{
-                    fontFamily: 'Bebas Neue, sans-serif',
+                    fontFamily: 'var(--font-bebas), Impact, sans-serif',
                     color: shake.accentColor,
                     textShadow: `0 0 16px ${shake.accentColor}80`,
                   }}
@@ -273,14 +273,14 @@ export default function SignaturePage() {
         <div className="relative max-w-4xl mx-auto px-6">
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="w-8 h-px bg-brand-neon" />
-            <span className="text-brand-neon text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+            <span className="text-brand-neon text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
               Willy&apos;s — Signature Collection
             </span>
             <div className="w-8 h-px bg-brand-neon" />
           </div>
           <h1
             className="font-black leading-none text-white tracking-[-0.02em]"
-            style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', fontSize: 'clamp(3.5rem, 8vw, 8rem)' }}
+            style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', fontSize: 'clamp(3.5rem, 8vw, 8rem)' }}
           >
             THE STACK.
             <br />
@@ -288,7 +288,7 @@ export default function SignaturePage() {
               THREE WAYS.
             </span>
           </h1>
-          <p className="mt-6 text-white/40 text-base max-w-lg mx-auto leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="mt-6 text-white/40 text-base max-w-lg mx-auto leading-relaxed" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
             Every shake is built on the same foundation: 500g low-fat quark, premium protein, and creatine.
             Three flavour profiles. One performance standard.
           </p>
@@ -307,7 +307,7 @@ export default function SignaturePage() {
         <a
           href="/"
           className="inline-flex items-center gap-3 px-8 py-3.5 border border-brand-border text-white/50 text-sm font-bold tracking-[0.2em] uppercase hover:border-brand-neon hover:text-brand-neon transition-colors duration-200"
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          style={{ fontFamily: 'var(--font-mono), monospace' }}
         >
           <span>←</span>
           <span>Back to Home</span>

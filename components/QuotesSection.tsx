@@ -9,7 +9,7 @@ const quotes = [
     text: "The last three or four reps is what makes the muscle grow. This area of pain divides a champion from someone who is not a champion.",
     author: "Arnold Schwarzenegger",
     sport: "Bodybuilding",
-    font: 'Bebas Neue, sans-serif',
+    font: 'var(--font-bebas), Impact, sans-serif',
   },
   {
     text: "I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'",
@@ -18,34 +18,10 @@ const quotes = [
     font: 'Georgia, serif',
   },
   {
-    text: "The body achieves what the mind believes.",
-    author: "Ronnie Coleman",
-    sport: "Bodybuilding (8x Mr. Olympia)",
-    font: 'Impact, sans-serif',
-  },
-  {
-    text: "Pain is temporary. It may last a minute, or an hour, or a day, or a year, but eventually it will subside and something else will take its place.",
-    author: "Lance Armstrong",
-    sport: "Cycling",
-    font: 'Georgia, serif',
-  },
-  {
-    text: "You have to push past your perceived limits, push past that point you thought was as far as you can go.",
-    author: "Drew Brees",
-    sport: "American Football",
-    font: 'Bebas Neue, sans-serif',
-  },
-  {
-    text: "To be number one, you have to train like you're number two.",
-    author: "Michael Phelps",
-    sport: "Swimming (23x Olympic Gold)",
-    font: 'Georgia, serif',
-  },
-  {
     text: "Champions keep playing until they get it right.",
     author: "Billie Jean King",
     sport: "Tennis",
-    font: 'Bebas Neue, sans-serif',
+    font: 'var(--font-bebas), Impact, sans-serif',
   },
 ]
 
@@ -78,7 +54,7 @@ export default function QuotesSection() {
       <div className="absolute bottom-16 left-8 hidden lg:block">
         <div
           className="text-4xl font-black neon-sign-red select-none"
-          style={{ fontFamily: 'Bebas Neue, sans-serif', writingMode: 'vertical-lr', transform: 'rotate(180deg)', letterSpacing: '0.15em', opacity: 0.6 }}
+          style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', writingMode: 'vertical-lr', transform: 'rotate(180deg)', letterSpacing: '0.15em', opacity: 0.6 }}
         >
           NO PROTEIN
         </div>
@@ -86,7 +62,7 @@ export default function QuotesSection() {
       <div className="absolute bottom-16 right-8 hidden lg:block">
         <div
           className="text-4xl font-black neon-sign-green select-none"
-          style={{ fontFamily: 'Bebas Neue, sans-serif', writingMode: 'vertical-lr', letterSpacing: '0.15em', opacity: 0.6 }}
+          style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', writingMode: 'vertical-lr', letterSpacing: '0.15em', opacity: 0.6 }}
         >
           NO PROGRESS
         </div>
@@ -106,7 +82,7 @@ export default function QuotesSection() {
           <div className="w-12 h-px bg-white/15" />
           <span
             className="text-white/25 text-xs tracking-[0.4em] uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             Fuel Your Mind
           </span>
@@ -135,13 +111,13 @@ export default function QuotesSection() {
                 <div className="w-8 h-px bg-brand-red mx-auto" />
                 <div
                   className="text-brand-red font-bold tracking-[0.12em] mt-2"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono), monospace' }}
                 >
                   {quote.author}
                 </div>
                 <div
                   className="text-[11px] text-white/25 tracking-[0.28em] uppercase"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono), monospace' }}
                 >
                   {quote.sport}
                 </div>

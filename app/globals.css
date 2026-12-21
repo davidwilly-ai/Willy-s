@@ -1,14 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --font-bebas: 'Bebas Neue';
-  --font-body: 'Inter';
-  --font-mono: 'JetBrains Mono';
-}
 
 * {
   box-sizing: border-box;
@@ -21,7 +13,7 @@ html {
 body {
   background-color: #0B0F10;
   color: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 16px;
   overflow-x: hidden;
 }
@@ -279,4 +271,15 @@ body.neon-off [style*="text-shadow"] {
 }
 body.neon-off [style*="box-shadow"] {
   box-shadow: none !important;
+}
+
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

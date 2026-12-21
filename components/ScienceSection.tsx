@@ -15,16 +15,16 @@ const studies = [
     accent: '#00FFC6',
   },
   {
-    source: 'PubMed',
-    year: '2021',
-    finding: 'Creatine is the most evidence-backed ergogenic aid in sports nutrition.',
+    source: 'ISSN',
+    year: '2017',
+    finding: 'Creatine monohydrate is among the most extensively studied and effective supplements for high-intensity exercise (ISSN position stand, Kreider et al.).',
     tag: 'Performance',
     accent: '#FF4D4D',
   },
   {
-    source: 'Harvard',
-    year: '2020',
-    finding: 'Whey protein and lean dairy (low-fat quark) rank among the highest protein quality scores (DIAAS).',
+    source: 'FAO',
+    year: '2013',
+    finding: 'DIAAS is the FAO-recommended measure of protein quality; dairy proteins such as whey score high on it.',
     tag: 'Metabolic Health',
     accent: '#FFB84D',
   },
@@ -42,16 +42,16 @@ const editorialImages = [
   {
     src: 'https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=800',
     alt: 'Male athlete sweat muscles veins intense',
-    study: 'PubMed 2021',
-    caption: 'Creatine: #1 ergogenic aid',
+    study: 'ISSN 2017',
+    caption: 'Creatine: extensively studied',
     accent: '#FF4D4D',
     filter: 'saturate(0.8) brightness(0.9) contrast(1.05)',
   },
   {
-    src: 'https://images.pexels.com/photos/3823488/pexels-photo-3823488.jpeg?auto=compress&cs=tinysrgb&w=800',
-    alt: 'Strong woman fitness confident gym pose',
-    study: 'Harvard 2020',
-    caption: 'DIAAS: highest quality score',
+    src: '/gym-2.png',
+    alt: "Willy's Shakes im Gym",
+    study: 'FAO 2013',
+    caption: 'DIAAS: protein quality measure',
     accent: '#FFB84D',
     filter: 'saturate(1.0) brightness(0.85) contrast(1.08)',
   },
@@ -73,7 +73,7 @@ export default function ScienceSection() {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-neon/20 to-transparent" />
 
       {/* ── Editorial header ── */}
-      <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16">
+      <div className="relative max-w-7xl mx-auto px-6 pt-20 md:pt-32 pb-12 md:pb-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -83,7 +83,7 @@ export default function ScienceSection() {
           <div className="w-8 h-px bg-brand-neon" />
           <span
             className="text-brand-neon text-xs tracking-[0.4em] uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             {t('sci_label')}
           </span>
@@ -100,7 +100,7 @@ export default function ScienceSection() {
           >
             <h2
               className="text-[5rem] md:text-[8rem] lg:text-[9rem] font-black leading-none tracking-[-0.03em] text-white"
-              style={{ fontFamily: 'Bebas Neue, Impact, sans-serif' }}
+              style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}
             >
               EVIDENCE.
               <br />
@@ -114,7 +114,7 @@ export default function ScienceSection() {
 
             <p
               className="mt-8 text-white/50 max-w-lg leading-relaxed"
-              style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.75, fontSize: '1rem' }}
+              style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.75, fontSize: '1rem' }}
             >
               {t('sci_body')}
             </p>
@@ -133,14 +133,14 @@ export default function ScienceSection() {
                 >
                   <div
                     className="text-xl font-black text-brand-neon mb-0.5"
-                    style={{ fontFamily: 'Bebas Neue, sans-serif', textShadow: '0 0 15px rgba(0,255,198,0.4)' }}
+                    style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', textShadow: '0 0 15px rgba(0,255,198,0.4)' }}
                   >
                     {s.value}
                   </div>
                   <div className="text-[10px] text-white/50 mb-1">{s.label}</div>
                   <div
                     className="text-[9px] text-brand-neon/40 tracking-[0.1em] uppercase"
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-mono), monospace' }}
                   >
                     {s.note}
                   </div>
@@ -157,14 +157,14 @@ export default function ScienceSection() {
             >
               <div
                 className="text-xs tracking-[0.3em] text-white/30 uppercase mb-4"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 // Whey vs. ISOclear
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <div className="text-base font-black text-brand-neon mb-3" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>WHEY</div>
-                  <div className="space-y-1.5 text-sm text-white/50" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <div className="text-base font-black text-brand-neon mb-3" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>WHEY</div>
+                  <div className="space-y-1.5 text-sm text-white/50" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
                     <div>24g protein / scoop</div>
                     <div>Fast absorption (~45 min)</div>
                     <div>Creamy texture, richer taste</div>
@@ -172,8 +172,8 @@ export default function ScienceSection() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-base font-black text-[#FFB84D] mb-3" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>ISOCLEAR</div>
-                  <div className="space-y-1.5 text-sm text-white/50" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <div className="text-base font-black text-[#FFB84D] mb-3" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>ISOCLEAR</div>
+                  <div className="space-y-1.5 text-sm text-white/50" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
                     <div>27g protein / scoop</div>
                     <div>90%+ purity, ultra-filtered</div>
                     <div>Light, clear texture</div>
@@ -196,19 +196,20 @@ export default function ScienceSection() {
               className="relative w-full overflow-hidden"
               style={{ aspectRatio: '16/9' }}
             >
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-                style={{ filter: 'saturate(0.65) brightness(0.8)' }}
+              <motion.div
+                className="absolute inset-0"
+                animate={{ scale: [1, 1.06, 1] }}
+                transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <source
-                  src="https://videos.pexels.com/video-files/4761421/4761421-hd_1280_720_25fps.mp4"
-                  type="video/mp4"
+                <Image
+                  src="/gym-1.png"
+                  alt="Willy's Shake-Bar im Gym"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  style={{ filter: 'saturate(0.9) brightness(0.85)' }}
                 />
-              </video>
+              </motion.div>
               {/* Overlays */}
               <div className="absolute inset-0 bg-gradient-to-t from-brand-black/70 via-transparent to-transparent pointer-events-none" />
               <div className="absolute inset-0 bg-brand-neon/4 pointer-events-none mix-blend-screen" />
@@ -216,7 +217,7 @@ export default function ScienceSection() {
               <div className="absolute bottom-4 left-4 right-4">
                 <span
                   className="px-2 py-1 text-[9px] tracking-[0.2em] uppercase bg-brand-neon/10 border border-brand-neon/20 text-brand-neon/80"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-mono), monospace' }}
                 >
                   Willy&apos;s — Performance in Practice
                 </span>
@@ -241,7 +242,7 @@ export default function ScienceSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {editorialImages.map((img, i) => (
             <motion.div
-              key={img.study}
+              key={img.study + img.caption}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -268,13 +269,13 @@ export default function ScienceSection() {
               <div className="absolute bottom-0 left-0 right-0 p-5">
                 <div
                   className="text-[9px] tracking-[0.2em] uppercase mb-1.5"
-                  style={{ fontFamily: 'JetBrains Mono, monospace', color: img.accent }}
+                  style={{ fontFamily: 'var(--font-mono), monospace', color: img.accent }}
                 >
                   {img.study}
                 </div>
                 <p
                   className="text-white/80 text-sm font-medium"
-                  style={{ fontFamily: 'Inter, sans-serif' }}
+                  style={{ fontFamily: 'var(--font-body), sans-serif' }}
                 >
                   {img.caption}
                 </p>
@@ -285,11 +286,11 @@ export default function ScienceSection() {
       </div>
 
       {/* ── Research references (editorial list) ── */}
-      <div className="relative max-w-7xl mx-auto px-6 pb-24">
+      <div className="relative max-w-7xl mx-auto px-6 pb-16 md:pb-24">
         <div className="border-t border-brand-border pt-12 mb-8">
           <span
             className="text-[10px] tracking-[0.3em] text-white/25 uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             // Research references
           </span>
@@ -306,7 +307,7 @@ export default function ScienceSection() {
               <span
                 className="text-[10px] tracking-[0.15em] px-2 py-1 flex-shrink-0 mt-0.5"
                 style={{
-                  fontFamily: 'JetBrains Mono, monospace',
+                  fontFamily: 'var(--font-mono), monospace',
                   color: study.accent,
                   border: `1px solid ${study.accent}30`,
                   background: `${study.accent}08`,
@@ -317,14 +318,14 @@ export default function ScienceSection() {
               <div className="flex-1 min-w-0">
                 <p
                   className="text-white/55 text-sm leading-relaxed group-hover:text-white/75 transition-colors duration-200"
-                  style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.65 }}
+                  style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.65 }}
                 >
                   {study.finding}
                 </p>
               </div>
               <button
                 className="text-[10px] tracking-[0.2em] uppercase flex-shrink-0 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus-visible:opacity-100 focus-visible:outline-none"
-                style={{ color: study.accent, fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ color: study.accent, fontFamily: 'var(--font-mono), monospace' }}
               >
                 {t('sci_read')} →
               </button>
@@ -334,7 +335,7 @@ export default function ScienceSection() {
 
         <p
           className="mt-12 text-center text-[10px] text-white/20"
-          style={{ fontFamily: 'JetBrains Mono, monospace', lineHeight: 1.7 }}
+          style={{ fontFamily: 'var(--font-mono), monospace', lineHeight: 1.7 }}
         >
           {t('sci_disclaimer')}
         </p>

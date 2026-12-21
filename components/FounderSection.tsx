@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useT } from '@/context/LanguageContext'
+import { founderAge } from '@/lib/age'
 
 export default function FounderSection() {
   const ref = useRef(null)
@@ -36,7 +37,7 @@ export default function FounderSection() {
               <div className="w-8 h-px bg-brand-red" />
               <span
                 className="text-brand-red text-xs tracking-[0.4em] uppercase"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 {t('found_label')}
               </span>
@@ -47,7 +48,7 @@ export default function FounderSection() {
               <div
                 className="text-[10rem] md:text-[16rem] font-black leading-none select-none text-white/4"
                 style={{
-                  fontFamily: 'Bebas Neue, Impact, sans-serif',
+                  fontFamily: 'var(--font-bebas), Impact, sans-serif',
                   letterSpacing: '-0.05em',
                 }}
               >
@@ -69,7 +70,7 @@ export default function FounderSection() {
               <div className="w-2 h-2 rounded-full bg-brand-red" style={{ boxShadow: '0 0 8px #FF4D4D' }} />
               <span
                 className="text-[11px] tracking-[0.25em] uppercase text-brand-red/80"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 {t('found_role')}
               </span>
@@ -89,7 +90,7 @@ export default function FounderSection() {
             {/* Name */}
             <h2
               className="text-[3.5rem] md:text-[5rem] font-black leading-none text-white mb-3 tracking-[-0.02em]"
-              style={{ fontFamily: 'Bebas Neue, Impact, sans-serif' }}
+              style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}
             >
               DAVID
               <br />
@@ -101,15 +102,15 @@ export default function FounderSection() {
             {/* Age */}
             <p
               className="text-white/35 text-sm tracking-[0.1em] mb-8"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
-              {t('found_age')}
+              <span suppressHydrationWarning>{founderAge()}</span> {t('found_years')}
             </p>
 
             {/* Bio */}
             <p
               className="text-white/60 leading-relaxed mb-10 max-w-md"
-              style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.8, fontSize: '1rem' }}
+              style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.8, fontSize: '1rem' }}
             >
               {t('found_bio')}
             </p>
@@ -120,7 +121,7 @@ export default function FounderSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-6 py-3 border border-brand-border hover:border-brand-red hover:text-brand-red transition-colors duration-200 focus-visible:outline-none focus-visible:border-brand-red focus-visible:text-brand-red group"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               {/* LinkedIn icon */}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-white/40 group-hover:text-brand-red transition-colors duration-200">

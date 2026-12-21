@@ -50,7 +50,7 @@ export default function SpotifySign() {
           <div
             className="font-black tracking-[0.08em] group-hover:drop-shadow-[0_0_10px_rgba(29,185,84,0.7)] transition-all duration-300"
             style={{
-              fontFamily: 'Bebas Neue, Impact, sans-serif',
+              fontFamily: 'var(--font-bebas), Impact, sans-serif',
               fontSize: 'clamp(1.2rem, 3vw, 1.6rem)',
               color: '#1DB954',
               textShadow: '0 0 16px rgba(29,185,84,0.4)',
@@ -60,7 +60,7 @@ export default function SpotifySign() {
           </div>
           <div
             className="text-[10px] tracking-[0.25em] text-white/30 uppercase mt-0.5"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             Spotify · Willy&apos;s Performance
           </div>

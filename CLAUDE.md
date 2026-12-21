@@ -8,26 +8,23 @@
 - If no reference image: design from scratch with high craft (see guardrails below).
 - Screenshot your output, compare against reference, fix mismatches, re-screenshot. Do at least 2 comparison rounds. Stop only when no visible differences remain or user says so.
 
-## Local Server
-- **Always serve on localhost** — never screenshot a `file:///` URL.
-- Start the dev server: `node serve.mjs` (serves the project root at `http://localhost:3000`)
-- `serve.mjs` lives in the project root. Start it in the background before taking any screenshots.
-- If the server is already running, do not start a second instance.
+## Project Setup (Next.js 15, App Router, TypeScript, Tailwind 3, Framer Motion)
+- This is NOT a single `index.html` project. Code lives in `app/`, `components/`, `context/`, `lib/`, `data/`.
+- Node comes from nvm: run `export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh"` before npm/node.
+- Dev server: `npm run dev` → http://localhost:3000. If it is already running, do not start a second one. Always check with `npm run build` before finishing.
+- Fonts are self-hosted via `next/font` in `app/layout.tsx`; use `var(--font-bebas)`, `var(--font-mono)`, `var(--font-body)`, `var(--font-barlow)`. Never `@import` Google Fonts.
+- The project folder name contains an apostrophe: do not use `app/icon.png` (breaks the build); the favicon is `public/icon.png`.
+- Legal/company data lives in `lib/company.ts`. Never invent register or VAT numbers; keep `[[placeholders]]` until David provides them.
+- No tracking or third-party embeds without consent (see `lib/consent.ts`). Texts must work in DE and EN (`context/LanguageContext.tsx`).
 
 ## Screenshot Workflow
-- Puppeteer is installed at `C:/Users/nateh/AppData/Local/Temp/puppeteer-test/`. Chrome cache is at `C:/Users/nateh/.cache/puppeteer/`.
-- **Always screenshot from localhost:** `node screenshot.mjs http://localhost:3000`
-- Screenshots are saved automatically to `./temporary screenshots/screenshot-N.png` (auto-incremented, never overwritten).
-- Optional label suffix: `node screenshot.mjs http://localhost:3000 label` → saves as `screenshot-N-label.png`
-- `screenshot.mjs` lives in the project root. Use it as-is.
-- After screenshotting, read the PNG from `temporary screenshots/` with the Read tool — Claude can see and analyze the image directly.
-- When comparing, be specific: "heading is 32px but reference shows ~24px", "card gap is 16px but should be 24px"
-- Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignment, border-radius, shadows, image sizing
+- Always screenshot from localhost: `node screenshot.mjs http://localhost:3000` (optional label as 2nd argument). Files go to `./temporary screenshots/` (auto-numbered).
+- Read the PNG with the Read tool and compare specifically ("heading is 32px but should be 24px"). Check desktop (1440) and mobile (390).
+- Check: spacing, font size/weight, colors (exact hex), alignment, radius, shadows, image sizing, console errors, 404s.
 
 ## Output Defaults
-- Single `index.html` file, all styles inline, unless user says otherwise
-- Tailwind CSS via CDN: `<script src="https://cdn.tailwindcss.com"></script>`
-- Placeholder images: `https://placehold.co/WIDTHxHEIGHT`
+- Tailwind via the project config (custom `brand` colors), no CDN.
+- Prefer own photos from `brand_assets/` / `public/` over stock images; no hotlinked images or videos.
 - Mobile-first responsive
 
 ## Brand Assets

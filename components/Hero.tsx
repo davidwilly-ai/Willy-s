@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useT } from '@/context/LanguageContext'
 
 function MilkyWay() {
   return (
@@ -185,6 +186,7 @@ function BackgroundShaker({
 }
 
 export default function Hero() {
+  const { t } = useT()
   return (
     <section
       className="relative overflow-hidden"
@@ -235,8 +237,8 @@ export default function Hero() {
 
       {/* Logo + Slogan — centered together as one block */}
       <div
-        className="absolute left-0 right-0 flex flex-col items-center pointer-events-none"
-        style={{ top: '50%', transform: 'translateY(-50%)', zIndex: 20 }}
+        className="absolute left-0 right-0 flex flex-col items-center pointer-events-none top-[27%] -translate-y-1/2 md:top-1/2"
+        style={{ zIndex: 20 }}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
@@ -244,8 +246,8 @@ export default function Hero() {
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="relative"
           style={{
-            width: 'clamp(220px, 32vw, 440px)',
-            height: 'clamp(220px, 32vw, 440px)',
+            width: 'clamp(230px, 32vw, 440px)',
+            height: 'clamp(230px, 32vw, 440px)',
           }}
         >
           <Image
@@ -271,11 +273,11 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.55 }}
           className="mb-3 max-w-sm"
         >
-          <p className="text-white/80 text-base font-medium leading-snug" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Fresh high-protein shakes mixed inside your gym.
+          <p className="text-white/90 text-base md:text-lg font-medium leading-snug" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
+            {t('hero_tagline')}
           </p>
-          <p className="text-white/35 text-sm mt-1" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Low-fat quark · Whey or Isoclear · Optional creatine
+          <p className="text-white/60 text-sm mt-1" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
+            {t('hero_sub')}
           </p>
         </motion.div>
 
@@ -287,14 +289,14 @@ export default function Hero() {
           className="flex gap-8 mb-7"
         >
           {[
-            { label: 'Protein', value: '110g' },
-            { label: 'Kcal', value: '695' },
+            { label: t('hero_stat_protein'), value: '110g' },
+            { label: t('hero_stat_kcal'), value: '695' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-2xl font-bold text-white/80" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>
+              <div className="text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>
                 {stat.value}
               </div>
-              <div className="text-[10px] tracking-[0.3em] text-white/30 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <div className="text-[11px] tracking-[0.3em] text-white/55 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {stat.label}
               </div>
             </div>
@@ -306,29 +308,29 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row gap-3"
+          className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full sm:w-auto"
         >
           <a
             href="#configurator"
             className="btn-primary relative group px-8 py-3.5 bg-brand-red text-white font-bold tracking-[0.18em] uppercase text-sm clip-corner focus-visible:outline-none focus-visible:shadow-neon-red"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
-            <span className="relative z-10">Build Your Shake</span>
+            <span className="relative z-10">{t('hero_cta_primary')}</span>
             <div className="absolute inset-0 bg-brand-red blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-300" />
           </a>
           <a
             href="/signature"
-            className="px-8 py-3.5 border border-brand-border text-white/60 font-bold tracking-[0.18em] uppercase text-sm clip-corner hover:border-brand-neon hover:text-brand-neon transition-colors duration-200 focus-visible:outline-none focus-visible:border-brand-neon focus-visible:text-brand-neon"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            className="px-8 py-3.5 border border-white/20 text-white/75 font-bold tracking-[0.18em] uppercase text-sm clip-corner hover:border-brand-neon hover:text-brand-neon transition-colors duration-200 focus-visible:outline-none focus-visible:border-brand-neon focus-visible:text-brand-neon"
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
-            Signature Shakes
+            {t('hero_cta_secondary')}
           </a>
           <a
             href="#gym-owners"
-            className="px-8 py-3.5 border border-white/10 text-white/35 font-bold tracking-[0.18em] uppercase text-sm clip-corner hover:border-white/25 hover:text-white/55 transition-colors duration-200 focus-visible:outline-none"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            className="px-8 py-3.5 border border-white/15 text-white/60 font-bold tracking-[0.18em] uppercase text-sm clip-corner hover:border-white/25 hover:text-white/55 transition-colors duration-200 focus-visible:outline-none"
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
-            For Gym Owners
+            {t('hero_cta_gyms')}
           </a>
         </motion.div>
       </div>
@@ -341,8 +343,8 @@ export default function Hero() {
         className="absolute flex flex-col items-center gap-2 opacity-40"
         style={{ bottom: '2vh', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}
       >
-        <span className="text-[10px] tracking-[0.3em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-          scroll
+        <span className="text-[10px] tracking-[0.3em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
+          {t('hero_scroll')}
         </span>
         <div className="w-px h-10 bg-gradient-to-b from-white/40 to-transparent" />
       </motion.div>

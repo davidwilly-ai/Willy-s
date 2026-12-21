@@ -100,7 +100,7 @@ export default function DvdBounce() {
         >
           <span
             className="text-[13px] font-black"
-            style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', color: '#00FFC6' }}
+            style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', color: '#00FFC6' }}
           >
             W
           </span>

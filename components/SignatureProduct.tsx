@@ -39,7 +39,7 @@ export default function SignatureProduct() {
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-red/25 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-petrol/30 to-transparent" />
 
-      <div className="relative max-w-[1600px] mx-auto px-6 py-24 flex flex-col h-full">
+      <div className="relative max-w-[1600px] mx-auto px-6 py-16 md:py-24 flex flex-col h-full">
         {/* Section label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -48,7 +48,7 @@ export default function SignatureProduct() {
           className="flex items-center gap-4 mb-12"
         >
           <div className="w-8 h-px bg-brand-red" />
-          <span className="text-brand-red text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+          <span className="text-brand-red text-xs tracking-[0.4em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
             {t('sig_label')}
           </span>
         </motion.div>
@@ -64,7 +64,7 @@ export default function SignatureProduct() {
           >
             <div
               className="font-black leading-none tracking-[-0.02em] text-white mb-6"
-              style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', fontSize: 'clamp(4rem, 8vw, 9rem)' }}
+              style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', fontSize: 'clamp(4rem, 8vw, 9rem)' }}
             >
               {shake.name[0]}
               {shake.name[1] && (
@@ -79,7 +79,7 @@ export default function SignatureProduct() {
 
             {/* Protein */}
             <div className="flex items-center gap-4 mb-10">
-              <span className="text-brand-neon text-lg tracking-[0.25em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <span className="text-brand-neon text-lg tracking-[0.25em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {shake.macros.protein}g PROTEIN
               </span>
             </div>
@@ -96,7 +96,7 @@ export default function SignatureProduct() {
                 >
                   <span className="text-xl w-8 text-center">{ing.icon}</span>
                   <span className="text-white/75 text-sm font-medium flex-1">{ing.label}</span>
-                  <span className="text-white/25 text-xs tracking-[0.1em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="text-white/25 text-xs tracking-[0.1em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                     {ing.note}
                   </span>
                 </motion.div>
@@ -116,16 +116,16 @@ export default function SignatureProduct() {
               }}
             >
               <div>
-                <div className="text-xs tracking-[0.3em] text-white/30 uppercase mb-1" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <div className="text-xs tracking-[0.3em] text-white/30 uppercase mb-1" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   {t('sig_daily_cost')}
                 </div>
                 <div className="flex items-end gap-1">
-                  <span className="text-6xl font-black text-white" style={{ fontFamily: 'Bebas Neue, sans-serif', textShadow: '0 0 30px rgba(255,77,77,0.25)' }}>
+                  <span className="text-6xl font-black text-white" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', textShadow: '0 0 30px rgba(255,77,77,0.25)' }}>
                     {shake.pricePerDay.toFixed(2)}
                   </span>
-                  <span className="text-2xl text-brand-red mb-2" style={{ fontFamily: 'Bebas Neue, sans-serif' }}>€</span>
+                  <span className="text-2xl text-brand-red mb-2" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>€</span>
                 </div>
-                <div className="text-[9px] text-brand-neon/70 tracking-[0.2em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <div className="text-[9px] text-brand-neon/70 tracking-[0.2em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   {t('sig_best_value')}
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function SignatureProduct() {
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
               className="absolute left-0 bottom-32"
             >
-              <div className="px-3 py-1.5 bg-brand-red text-white text-[10px] font-black tracking-[0.15em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <div className="px-3 py-1.5 bg-brand-red text-white text-[10px] font-black tracking-[0.15em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {shake.pricePerDay.toFixed(2)}€ / DAY
               </div>
             </motion.div>
@@ -174,7 +174,7 @@ export default function SignatureProduct() {
             <div className="p-7" style={{
               background: 'linear-gradient(135deg, rgba(15,26,30,0.7) 0%, rgba(11,15,16,0.9) 100%)',
             }}>
-              <div className="text-xs tracking-[0.35em] text-white/30 uppercase mb-7" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <div className="text-xs tracking-[0.35em] text-white/30 uppercase mb-7" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {t('sig_nutrition_label')}
               </div>
               <div className="space-y-5">
@@ -186,10 +186,10 @@ export default function SignatureProduct() {
                     className="space-y-1.5"
                   >
                     <div className="flex justify-between items-center">
-                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      <span className="text-xs tracking-[0.15em] text-white/40 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                         {item.label}
                       </span>
-                      <span className="text-base font-black" style={{ color: item.color, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <span className="text-base font-black" style={{ color: item.color, fontFamily: 'var(--font-mono), monospace' }}>
                         {item.value}<span className="text-xs ml-0.5 opacity-60 font-normal">{item.unit}</span>
                       </span>
                     </div>
@@ -207,10 +207,10 @@ export default function SignatureProduct() {
               </div>
               <div className="my-6 border-t border-brand-border" />
               <div className="flex justify-between items-center">
-                <span className="text-xs tracking-[0.15em] text-white/30 uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <span className="text-xs tracking-[0.15em] text-white/30 uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   {t('sig_total_protein')}
                 </span>
-                <span className="text-3xl font-black text-brand-neon" style={{ fontFamily: 'Bebas Neue, sans-serif', textShadow: '0 0 16px rgba(0,255,198,0.5)' }}>
+                <span className="text-3xl font-black text-brand-neon" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', textShadow: '0 0 16px rgba(0,255,198,0.5)' }}>
                   {shake.macros.protein}g
                 </span>
               </div>

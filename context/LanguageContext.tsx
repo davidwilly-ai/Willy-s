@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 
 export type Lang = 'en' | 'de'
 
@@ -24,6 +24,17 @@ const en = {
   hero_stat_protein: 'Protein',
   hero_stat_kcal: 'Kcal',
   hero_scroll: 'scroll',
+  prot_line1: '1.6 – 2.2g PROTEIN PER KG BODYWEIGHT.',
+  prot_line2: "THAT'S THE SCIENCE.",
+  ath_1_h: 'TRAIN HARD.',
+  ath_1_s: 'Recover well.',
+  ath_2_h: 'HIGH PROTEIN.',
+  ath_2_s: 'Transparent ingredients.',
+  ath_3_h: 'FRESHLY MIXED.',
+  ath_3_s: 'Right in your gym.',
+  ath_4_h: 'NO FILLER.',
+  ath_4_s: "What's in it is on the label.",
+  found_years: 'years old.',
 
   // Signature Product
   sig_label: 'Signature Product',
@@ -166,6 +177,17 @@ const de: TranslationDict = {
   hero_stat_protein: 'Protein',
   hero_stat_kcal: 'Kkal',
   hero_scroll: 'scrollen',
+  prot_line1: '1,6 – 2,2 g PROTEIN PRO KG KÖRPERGEWICHT.',
+  prot_line2: 'SO SAGT ES DIE WISSENSCHAFT.',
+  ath_1_h: 'HART TRAINIEREN.',
+  ath_1_s: 'Gut regenerieren.',
+  ath_2_h: 'VIEL PROTEIN.',
+  ath_2_s: 'Transparente Zutaten.',
+  ath_3_h: 'FRISCH GEMIXT.',
+  ath_3_s: 'Direkt in deinem Gym.',
+  ath_4_h: 'KEIN FÜLLSTOFF.',
+  ath_4_s: 'Was drin ist, steht drauf.',
+  found_years: 'Jahre alt.',
 
   sig_label: 'Signature Produkt',
   sig_daily_cost: 'Tageskosten',
@@ -289,7 +311,28 @@ const LanguageContext = createContext<LanguageCtx>({
 })
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en')
+  const [lang, setLangState] = useState<Lang>('en')
+
+  // Pick the visitor's language: saved choice first, then browser language
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('willys-lang')
+      if (saved === 'de' || saved === 'en') return setLangState(saved)
+    } catch {}
+    if (navigator.language?.toLowerCase().startsWith('de')) setLangState('de')
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
+  const setLang = (l: Lang) => {
+    setLangState(l)
+    try {
+      window.localStorage.setItem('willys-lang', l)
+    } catch {}
+  }
+
   const t = (key: TKey): string => (translations[lang][key] ?? en[key]) as string
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

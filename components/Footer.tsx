@@ -1,13 +1,19 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
+import { COMPANY } from '@/lib/company'
+import { resetConsent } from '@/lib/consent'
+import { useT } from '@/context/LanguageContext'
 
 const partnerLogos = [
-  { name: 'ESN', src: '/esn-logo.webp', invert: false },
+  { name: 'ESN', src: '/esn-logo.webp', invert: true },
   { name: 'More Nutrition', src: '/more-nutrition-logo.png', invert: true },
 ]
 
 export default function Footer() {
+  const { lang } = useT()
+  const de = lang === 'de'
   return (
     <footer
       className="relative border-t border-brand-border overflow-hidden"
@@ -32,30 +38,31 @@ export default function Footer() {
               </div>
               <span
                 className="text-2xl font-black text-white tracking-wider"
-                style={{ fontFamily: 'Bebas Neue, Impact, sans-serif' }}
+                style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}
               >
                 WILLY&apos;S
               </span>
             </div>
             <p
               className="text-white/40 text-sm leading-relaxed max-w-xs"
-              style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.7 }}
+              style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.7 }}
             >
-              Premium protein shake builder for serious athletes.
-              Build your stack. Track your progress. Dominate your performance.
+              {de
+                ? 'Frische High-Protein-Shakes direkt im Gym. Stell deinen Shake zusammen und sieh genau, was drin ist.'
+                : 'Fresh high-protein shakes right in your gym. Build your shake and see exactly what goes in.'}
             </p>
 
             {/* Partner logos */}
             <div className="mt-10">
               <div
                 className="text-[10px] tracking-[0.3em] text-white/25 uppercase mb-5"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
-                Official Partners
+                {de ? 'Partner' : 'Partners'}
               </div>
               <div className="flex items-center gap-8 flex-wrap">
                 {partnerLogos.map((p) => (
-                  <div key={p.name} className="opacity-55 hover:opacity-90 transition-opacity duration-200">
+                  <div key={p.name} className="opacity-75 hover:opacity-100 transition-opacity duration-200">
                     <div className="relative h-12" style={{ width: 'auto', minWidth: '90px' }}>
                       <Image
                         src={p.src}
@@ -76,17 +83,17 @@ export default function Footer() {
           <div>
             <div
               className="text-[10px] tracking-[0.3em] text-white/25 uppercase mb-6"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
-              Navigate
+              {de ? 'Navigation' : 'Navigate'}
             </div>
             <ul className="space-y-3">
               {[
-                { label: 'Signature Product', href: '#signature' },
-                { label: 'Configurator', href: '#configurator' },
-                { label: 'Product Palette', href: '#palette' },
-                { label: 'Community', href: '#quotes' },
-                { label: 'Our Story', href: '#heritage' },
+                { label: de ? 'Signature-Produkt' : 'Signature Product', href: '#signature' },
+                { label: de ? 'Konfigurator' : 'Configurator', href: '#configurator' },
+                { label: de ? 'Produktpalette' : 'Product Palette', href: '#palette' },
+                { label: de ? 'Community' : 'Community', href: '#quotes' },
+                { label: de ? 'Unsere Geschichte' : 'Our Story', href: '#heritage' },
               ].map((link) => (
                 <li key={link.href}>
                   <a
@@ -104,28 +111,28 @@ export default function Footer() {
           <div>
             <div
               className="text-[10px] tracking-[0.3em] text-white/25 uppercase mb-6"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               Impressum
             </div>
             <address
               className="text-sm text-white/40 not-italic space-y-1 leading-relaxed"
-              style={{ fontFamily: 'Inter, sans-serif' }}
+              style={{ fontFamily: 'var(--font-body), sans-serif' }}
             >
-              <div className="text-white/60 font-medium">David Willy</div>
-              <div>Willy&apos;s GmbH</div>
-              <div>Max Eyth Straße 35</div>
-              <div>72116 Mössingen</div>
+              <div className="text-white/70 font-medium">{COMPANY.name}</div>
+              <div>{COMPANY.street}</div>
+              <div>{COMPANY.city}</div>
+              <div>{de ? 'Geschäftsführer' : 'Managing director'}: {COMPANY.managingDirector}</div>
               <div className="pt-3 space-y-1">
                 <div>
-                  <span className="text-white/25 text-xs" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="text-white/25 text-xs" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                     E:
                   </span>{' '}
                   <a
-                    href="mailto:info@willys.de"
+                    href={`mailto:${COMPANY.email}`}
                     className="hover:text-brand-neon transition-colors duration-200"
                   >
-                    info@willys.de
+                    {COMPANY.email}
                   </a>
                 </div>
               </div>
@@ -137,21 +144,31 @@ export default function Footer() {
         <div className="py-6 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <div
             className="text-[10px] text-white/20 tracking-[0.15em]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
-            © 2025 Willy&apos;s GmbH — All rights reserved
+            © {new Date().getFullYear()} {COMPANY.name}
           </div>
-          <div className="flex items-center gap-6">
-            {['Privacy Policy', 'Cookie Notice', 'Disclaimer'].map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[10px] text-white/25 hover:text-white/50 transition-colors duration-200 tracking-[0.1em] focus-visible:outline-none focus-visible:text-brand-neon"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {[
+              { label: 'Impressum', href: '/impressum' },
+              { label: de ? 'Datenschutz' : 'Privacy', href: '/datenschutz' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[11px] text-white/45 hover:text-white/80 transition-colors duration-200 tracking-[0.1em] focus-visible:outline-none focus-visible:text-brand-neon"
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
-                {item}
-              </a>
+                {item.label}
+              </Link>
             ))}
+            <button
+              onClick={resetConsent}
+              className="text-[11px] text-white/45 hover:text-white/80 transition-colors duration-200 tracking-[0.1em] focus-visible:outline-none focus-visible:text-brand-neon"
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
+            >
+              {de ? 'Cookie-Einstellungen' : 'Cookie settings'}
+            </button>
           </div>
         </div>
       </div>

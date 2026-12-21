@@ -42,7 +42,7 @@ export default function GymOwnersSection() {
     <section
       id="gym-owners"
       ref={ref}
-      className="relative overflow-hidden py-24 px-6"
+      className="relative overflow-hidden py-16 md:py-24 px-6"
       style={{ background: 'linear-gradient(160deg, #0B0F10 0%, #0F1A1C 50%, #0B0F10 100%)' }}
     >
       {/* Top border accent */}
@@ -66,7 +66,7 @@ export default function GymOwnersSection() {
           <div className="w-6 h-px bg-brand-neon" />
           <span
             className="text-brand-neon text-xs tracking-[0.4em] uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             {t('gym_label' as TKey)}
           </span>
@@ -82,7 +82,7 @@ export default function GymOwnersSection() {
           <h2
             className="text-white font-black leading-tight"
             style={{
-              fontFamily: 'Bebas Neue, Impact, sans-serif',
+              fontFamily: 'var(--font-bebas), Impact, sans-serif',
               fontSize: 'clamp(2.2rem, 5vw, 4rem)',
               letterSpacing: '-0.01em',
             }}
@@ -96,7 +96,7 @@ export default function GymOwnersSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2 }}
           className="text-white/50 text-base mb-14 max-w-xl leading-relaxed"
-          style={{ fontFamily: 'Inter, sans-serif' }}
+          style={{ fontFamily: 'var(--font-body), sans-serif' }}
         >
           {t('gym_sub' as TKey)}
         </motion.p>
@@ -126,13 +126,13 @@ export default function GymOwnersSection() {
                 <div>
                   <h3
                     className="text-white font-semibold text-base mb-1.5"
-                    style={{ fontFamily: 'Inter, sans-serif' }}
+                    style={{ fontFamily: 'var(--font-body), sans-serif' }}
                   >
                     {t(b.titleKey as TKey)}
                   </h3>
                   <p
                     className="text-white/45 text-sm leading-relaxed"
-                    style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.65 }}
+                    style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.65 }}
                   >
                     {t(b.bodyKey as TKey)}
                   </p>
@@ -152,14 +152,14 @@ export default function GymOwnersSection() {
           <a
             href={`mailto:david.willy@icloud.com?subject=Gym%20Partnership%20Inquiry`}
             className="btn-primary inline-flex items-center gap-3 px-8 py-4 bg-brand-neon text-black font-bold tracking-[0.15em] uppercase text-sm clip-corner focus-visible:outline-none focus-visible:shadow-neon-green"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             {t('gym_cta' as TKey)}
             <span className="text-base">→</span>
           </a>
           <p
             className="text-white/30 text-sm"
-            style={{ fontFamily: 'Inter, sans-serif' }}
+            style={{ fontFamily: 'var(--font-body), sans-serif' }}
           >
             {t('gym_cta_sub' as TKey)}
           </p>

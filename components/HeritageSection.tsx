@@ -79,14 +79,14 @@ export default function HeritageSection() {
               <div className="w-6 h-px bg-brand-red" />
               <span
                 className="text-brand-red text-[10px] tracking-[0.4em] uppercase"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 {t('her_label')}
               </span>
             </div>
             <h2
               className="text-[4rem] md:text-[6rem] font-black leading-none text-white text-glow-red"
-              style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', letterSpacing: '-0.02em' }}
+              style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', letterSpacing: '-0.02em' }}
             >
               BORN IN
               <br />
@@ -96,7 +96,7 @@ export default function HeritageSection() {
               <div className="w-12 h-0.5 bg-brand-red mt-2" />
               <p
                 className="text-white/40 text-xs leading-relaxed max-w-xs"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-mono), monospace' }}
               >
                 {t('her_origin')}
               </p>
@@ -123,7 +123,7 @@ export default function HeritageSection() {
                   key={key}
                   className="leading-relaxed"
                   style={{
-                    fontFamily: 'Inter, sans-serif',
+                    fontFamily: 'var(--font-body), sans-serif',
                     lineHeight: 1.75,
                     fontSize: '1rem',
                     color: `rgba(255,255,255,${opacity})`,
@@ -202,20 +202,20 @@ export default function HeritageSection() {
                   <div className="flex items-start gap-4">
                     <div
                       className="text-2xl font-black flex-shrink-0 mt-0.5 opacity-25 group-hover:opacity-50 transition-opacity duration-300"
-                      style={{ fontFamily: 'Bebas Neue, sans-serif', color: pillar.accent }}
+                      style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', color: pillar.accent }}
                     >
                       {pillar.num}
                     </div>
                     <div>
                       <h3
                         className="text-base font-bold text-white mb-1.5"
-                        style={{ fontFamily: 'Barlow Condensed, sans-serif', letterSpacing: '0.03em' }}
+                        style={{ fontFamily: 'var(--font-barlow), sans-serif', letterSpacing: '0.03em' }}
                       >
                         {t(pillar.titleKey)}
                       </h3>
                       <p
                         className="text-white/40 text-sm leading-relaxed"
-                        style={{ fontFamily: 'Inter, sans-serif', lineHeight: 1.65 }}
+                        style={{ fontFamily: 'var(--font-body), sans-serif', lineHeight: 1.65 }}
                       >
                         {t(pillar.bodyKey)}
                       </p>

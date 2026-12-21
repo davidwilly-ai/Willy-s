@@ -48,7 +48,7 @@ export default function LightSwitch() {
         <div
           className="text-[7px] tracking-[0.4em] uppercase font-bold pointer-events-none"
           style={{
-            fontFamily: 'JetBrains Mono, monospace',
+            fontFamily: 'var(--font-mono), monospace',
             color: 'rgba(190,195,200,0.35)',
           }}
         >
@@ -201,7 +201,7 @@ export default function LightSwitch() {
           animate={{ color: neonOn ? '#00FFC6' : 'rgba(255,90,90,0.55)' }}
           transition={{ duration: 0.25 }}
           className="text-[7px] tracking-[0.35em] font-bold uppercase pointer-events-none"
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          style={{ fontFamily: 'var(--font-mono), monospace' }}
         >
           {neonOn ? 'ON' : 'OFF'}
         </motion.div>

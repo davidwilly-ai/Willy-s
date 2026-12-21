@@ -3,6 +3,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Image from 'next/image'
+import { useT } from '@/context/LanguageContext'
 
 const products = [
   {
@@ -122,14 +123,14 @@ export default function ProductPalette() {
             <div className="w-8 h-px bg-brand-red" />
             <span
               className="text-brand-red text-xs tracking-[0.4em] uppercase"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               Product Palette
             </span>
           </div>
           <h2
             className="text-[4rem] md:text-[7rem] font-black leading-none text-white tracking-[-0.02em]"
-            style={{ fontFamily: 'Bebas Neue, Impact, sans-serif' }}
+            style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}
           >
             THE
             <br />
@@ -156,6 +157,7 @@ export default function ProductPalette() {
 }
 
 function ProductCard({ product }: { product: typeof products[0] }) {
+  const { t } = useT()
   return (
     <div className="group relative bg-brand-surface border border-brand-border card-hover overflow-hidden cursor-pointer focus-within:border-brand-red/50">
       {/* Hover glow */}
@@ -181,14 +183,14 @@ function ProductCard({ product }: { product: typeof products[0] }) {
               color: product.badgeColor,
               border: `1px solid ${product.badgeColor}40`,
               backgroundColor: `${product.badgeColor}10`,
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono), monospace',
             }}
           >
             {product.badge}
           </span>
           <span
             className="text-[10px] text-white/25 tracking-[0.15em] uppercase"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             {product.category}
           </span>
@@ -202,15 +204,16 @@ function ProductCard({ product }: { product: typeof products[0] }) {
                 src={product.image}
                 alt={product.brand}
                 fill
-                className="object-contain opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+                className="object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ filter: 'brightness(0) invert(1)' }}
               />
             </div>
           ) : (
             <div className="text-center">
               <div
-                className="font-black opacity-25 group-hover:opacity-55 transition-opacity duration-300"
+                className="font-black opacity-45 group-hover:opacity-80 transition-opacity duration-300"
                 style={{
-                  fontFamily: 'Bebas Neue, Impact, sans-serif',
+                  fontFamily: 'var(--font-bebas), Impact, sans-serif',
                   fontSize: 'clamp(2.5rem, 8vw, 4rem)',
                   color: product.accent,
                   letterSpacing: '-0.02em',
@@ -219,7 +222,7 @@ function ProductCard({ product }: { product: typeof products[0] }) {
               >
                 {product.brand.toUpperCase()}
               </div>
-              <div className="text-[11px] text-white/25 mt-1 tracking-[0.2em]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+              <div className="text-[11px] text-white/25 mt-1 tracking-[0.2em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                 {product.category.toUpperCase()}
               </div>
             </div>
@@ -233,13 +236,13 @@ function ProductCard({ product }: { product: typeof products[0] }) {
         <div className="mb-3">
           <h3
             className="text-2xl font-black text-white tracking-[-0.01em] group-hover:text-glow-red transition-all duration-300"
-            style={{ fontFamily: 'Bebas Neue, sans-serif', color: 'white' }}
+            style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif', color: 'white' }}
           >
             {product.name}
           </h3>
           <div
             className="text-xs text-white/30 tracking-[0.15em] uppercase mt-0.5"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             by {product.brand}
           </div>
@@ -250,13 +253,13 @@ function ProductCard({ product }: { product: typeof products[0] }) {
           <div>
             <div
               className="text-xs font-bold"
-              style={{ color: product.accent, fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ color: product.accent, fontFamily: 'var(--font-mono), monospace' }}
             >
               {product.protein}
             </div>
             <div
               className="text-[9px] text-white/25 tracking-[0.1em]"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               PROTEIN
             </div>
@@ -264,13 +267,13 @@ function ProductCard({ product }: { product: typeof products[0] }) {
           <div>
             <div
               className="text-xs font-bold text-white/60"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               {product.flavor}
             </div>
             <div
               className="text-[9px] text-white/25 tracking-[0.1em]"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               FLAVOR
             </div>
@@ -283,7 +286,7 @@ function ProductCard({ product }: { product: typeof products[0] }) {
             <span
               key={tag}
               className="px-2 py-0.5 text-[9px] text-white/30 border border-brand-border tracking-[0.1em]"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               {tag}
             </span>
@@ -294,7 +297,7 @@ function ProductCard({ product }: { product: typeof products[0] }) {
         <div className="flex items-center justify-between">
           <span
             className="text-2xl font-black text-white"
-            style={{ fontFamily: 'Bebas Neue, sans-serif' }}
+            style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}
           >
             {product.price}€
           </span>
@@ -303,7 +306,7 @@ function ProductCard({ product }: { product: typeof products[0] }) {
             style={{
               borderColor: product.accent + '60',
               color: product.accent,
-              fontFamily: 'JetBrains Mono, monospace',
+              fontFamily: 'var(--font-mono), monospace',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = product.accent + '15'
@@ -314,7 +317,7 @@ function ProductCard({ product }: { product: typeof products[0] }) {
               e.currentTarget.style.borderColor = product.accent + '60'
             }}
           >
-            Add to Stack
+            {t('palette_add_to_stack')}
           </button>
         </div>
       </div>

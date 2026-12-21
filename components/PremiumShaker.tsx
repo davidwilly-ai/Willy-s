@@ -57,7 +57,7 @@ export default function PremiumShaker({ inView, accentColor = '#FF4D4D', protein
       {/* Cap */}
       <rect x="38" y="14" width="64" height="24" rx="6" fill={`url(#sp-capGrad-${accentColor.replace('#','')})`} stroke="#1E2628" strokeWidth="0.8" />
       <rect x="44" y="19" width="52" height="3" rx="1.5" fill={accentColor} opacity="0.55" />
-      <text x="70" y="34" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="7" fontFamily="Bebas Neue, sans-serif" letterSpacing="1.5">W</text>
+      <text x="70" y="34" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="7" style={{ fontFamily: 'var(--font-bebas), sans-serif' }} letterSpacing="1.5">W</text>
 
       {/* Shoulder */}
       <path d="M38 38 L32 52 L108 52 L102 38 Z" fill="#111618" stroke="#1A1E20" strokeWidth="0.8" />
@@ -98,13 +98,13 @@ export default function PremiumShaker({ inView, accentColor = '#FF4D4D', protein
       ].map(({ y, label }) => (
         <g key={label}>
           <line x1="19" y1={y} x2="29" y2={y} stroke={accentColor} strokeWidth="0.6" opacity="0.25" />
-          <text x="31" y={y + 3.5} fill={accentColor} fontSize="5.5" opacity="0.2" fontFamily="JetBrains Mono, monospace">{label}</text>
+          <text x="31" y={y + 3.5} fill={accentColor} fontSize="5.5" opacity="0.2" style={{ fontFamily: 'var(--font-mono), monospace' }}>{label}</text>
         </g>
       ))}
 
-      <text x="70" y="155" textAnchor="middle" fill="rgba(255,255,255,0.06)" fontSize="16" fontFamily="Bebas Neue, sans-serif" letterSpacing="4">WILLY&apos;S</text>
+      <text x="70" y="155" textAnchor="middle" fill="rgba(255,255,255,0.06)" fontSize="16" style={{ fontFamily: 'var(--font-bebas), sans-serif' }} letterSpacing="4">WILLY&apos;S</text>
       {proteinLabel && (
-        <text x="70" y="130" textAnchor="middle" fill={accentColor} fontSize="24" fontFamily="Bebas Neue, sans-serif" fontWeight="900" opacity="0.85">{proteinLabel}</text>
+        <text x="70" y="130" textAnchor="middle" fill={accentColor} fontSize="24" style={{ fontFamily: 'var(--font-bebas), sans-serif' }} fontWeight="900" opacity="0.85">{proteinLabel}</text>
       )}
 
       {/* Right edge shadow */}

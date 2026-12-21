@@ -52,7 +52,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className="text-xs font-mono tracking-[0.2em] uppercase text-white/50 hover:text-brand-neon transition-colors duration-200 focus-visible:outline-none focus-visible:text-brand-neon"
-              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
             >
               {t(link.key)}
             </a>
@@ -88,7 +88,7 @@ export default function Navbar() {
           <a
             href="#configurator"
             className="ml-2 px-5 py-2 bg-brand-red text-white text-xs font-bold tracking-[0.15em] uppercase clip-corner hover:shadow-neon-red focus-visible:shadow-neon-red transition-shadow duration-200"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
           >
             {t('nav_build')}
           </a>
@@ -129,7 +129,7 @@ export default function Navbar() {
               ))}
               {/* Mobile language toggle */}
               <div className="flex items-center gap-3 pt-1">
-                <span className="text-[10px] text-white/30 tracking-[0.2em] uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <span className="text-[10px] text-white/30 tracking-[0.2em] uppercase" style={{ fontFamily: 'var(--font-mono), monospace' }}>
                   Lang:
                 </span>
                 <button
