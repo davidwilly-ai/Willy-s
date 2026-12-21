@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useT } from '@/context/LanguageContext'
+import { SHAKES } from '@/data/shakes'
 
 function MilkyWay() {
   return (
@@ -290,7 +291,7 @@ export default function Hero() {
         >
           {[
             { label: t('hero_stat_protein'), value: '110g' },
-            { label: t('hero_stat_kcal'), value: '695' },
+            { label: t('hero_stat_kcal'), value: String(SHAKES[0].macros.kcal) },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-bebas), Impact, sans-serif' }}>

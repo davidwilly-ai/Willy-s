@@ -84,7 +84,7 @@ const en = {
   // Heritage
   her_label: 'Our Story',
   her_p1: "Every protein shake brand tells you they're different. Most of them are not. Willy's started from a simple observation: the best fuel is simple, honest, and effective.",
-  her_p2: "We took what works — high-quality protein from low-fat quark, premium whey from trusted partners like ESN and More Nutrition — and built something repeatable. Something you can stack every day.",
+  her_p2: "We took what works — high-quality protein from low-fat quark, premium whey from brands like ESN and More Nutrition — and built something repeatable. Something you can stack every day.",
   her_p3: "No hype. No marketing tricks. Just a clean shake that David Willy and the people around him actually use — every day.",
   her_pillar_1: 'Real Training Needs',
   her_pillar_1_body: "Willy's wasn't built in a marketing office. It was built around a real training schedule, real recovery demands, and the frustration of overpriced supplements that don't deliver.",
@@ -131,7 +131,6 @@ const en = {
 
   // Footer
   foot_navigate: 'Navigate',
-  foot_partners: 'Partners',
   foot_rights: "© 2025 Willy's GmbH — All rights reserved",
 
   // Cookie
@@ -232,7 +231,7 @@ const de: TranslationDict = {
 
   her_label: 'Unsere Geschichte',
   her_p1: "Jede Protein-Marke behauptet, anders zu sein. Die meisten sind es nicht. Willy's entstand aus einer einfachen Erkenntnis: Das beste Fuel ist simpel, ehrlich und effektiv.",
-  her_p2: "Wir haben genommen, was funktioniert — hochwertiges Protein aus Magerquark, Premium-Whey von vertrauenswürdigen Partnern wie ESN und More Nutrition — und daraus etwas Reproduzierbares gebaut.",
+  her_p2: "Wir haben genommen, was funktioniert — hochwertiges Protein aus Magerquark, Premium-Whey von Marken wie ESN und More Nutrition — und daraus etwas Reproduzierbares gebaut.",
   her_p3: "Kein Hype. Keine Marketing-Tricks. Nur ein sauberer Shake, den David Willy und sein Umfeld täglich verwenden.",
   her_pillar_1: 'Echte Trainingsbedürfnisse',
   her_pillar_1_body: "Willy's wurde nicht im Marketingbüro entwickelt. Es entstand aus echten Trainingsplänen, echten Erholungsanforderungen und der Frustration über überteuerte Supplements.",
@@ -275,7 +274,6 @@ const de: TranslationDict = {
   gym_cta_sub: 'Wir melden uns innerhalb von 48 Stunden.',
 
   foot_navigate: 'Navigation',
-  foot_partners: 'Partner',
   foot_rights: "© 2025 Willy's GmbH — Alle Rechte vorbehalten",
 
   cookie_title: 'Cookie-Hinweis',

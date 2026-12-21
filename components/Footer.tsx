@@ -6,11 +6,6 @@ import { COMPANY } from '@/lib/company'
 import { resetConsent } from '@/lib/consent'
 import { useT } from '@/context/LanguageContext'
 
-const partnerLogos = [
-  { name: 'ESN', src: '/esn-logo.webp', invert: true },
-  { name: 'More Nutrition', src: '/more-nutrition-logo.png', invert: true },
-]
-
 export default function Footer() {
   const { lang } = useT()
   const de = lang === 'de'
@@ -51,32 +46,6 @@ export default function Footer() {
                 ? 'Frische High-Protein-Shakes direkt im Gym. Stell deinen Shake zusammen und sieh genau, was drin ist.'
                 : 'Fresh high-protein shakes right in your gym. Build your shake and see exactly what goes in.'}
             </p>
-
-            {/* Partner logos */}
-            <div className="mt-10">
-              <div
-                className="text-[10px] tracking-[0.3em] text-white/25 uppercase mb-5"
-                style={{ fontFamily: 'var(--font-mono), monospace' }}
-              >
-                {de ? 'Partner' : 'Partners'}
-              </div>
-              <div className="flex items-center gap-8 flex-wrap">
-                {partnerLogos.map((p) => (
-                  <div key={p.name} className="opacity-75 hover:opacity-100 transition-opacity duration-200">
-                    <div className="relative h-12" style={{ width: 'auto', minWidth: '90px' }}>
-                      <Image
-                        src={p.src}
-                        alt={p.name}
-                        height={48}
-                        width={160}
-                        className="object-contain h-12 w-auto"
-                        style={p.invert ? { filter: 'brightness(0) invert(1)' } : undefined}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Links column */}

@@ -2,7 +2,6 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import Image from 'next/image'
 import { useT } from '@/context/LanguageContext'
 
 const products = [
@@ -14,11 +13,9 @@ const products = [
     protein: '24g / serving',
     flavor: 'Chocolate',
     price: '34.90',
-    badge: 'PARTNER',
+    badge: 'WHEY',
     badgeColor: '#00FFC6',
     accent: '#00FFC6',
-    image: '/esn-logo.webp',
-    isLogo: true,
     tags: ['Whey', 'Low Carb', 'Fast Absorb'],
   },
   {
@@ -29,10 +26,9 @@ const products = [
     protein: '25g / serving',
     flavor: 'Vanilla',
     price: '32.90',
-    badge: 'PARTNER',
+    badge: 'WHEY',
     badgeColor: '#FF4D4D',
     accent: '#FF4D4D',
-    image: null,
     tags: ['Whey', 'Zero Fat', 'High Protein'],
   },
   {
@@ -46,7 +42,6 @@ const products = [
     badge: 'PREMIUM',
     badgeColor: '#FFB84D',
     accent: '#FFB84D',
-    image: null,
     tags: ['Isolate', 'Ultra Pure', 'Clear'],
   },
   {
@@ -60,7 +55,6 @@ const products = [
     badge: 'VEGAN',
     badgeColor: '#4ADE80',
     accent: '#4ADE80',
-    image: null,
     tags: ['Pea Protein', 'Hemp', 'Organic'],
   },
   {
@@ -74,7 +68,6 @@ const products = [
     badge: 'BOOST',
     badgeColor: '#FF4D4D',
     accent: '#FF4D4D',
-    image: null,
     tags: ['Caffeine', 'Beta-Alanine', 'Focus'],
   },
   {
@@ -88,7 +81,6 @@ const products = [
     badge: 'ESSENTIAL',
     badgeColor: '#A78BFA',
     accent: '#A78BFA',
-    image: null,
     tags: ['Monohydrate', 'Pure', 'Micronized'],
   },
 ]
@@ -196,37 +188,25 @@ function ProductCard({ product }: { product: typeof products[0] }) {
           </span>
         </div>
 
-        {/* Product image / placeholder */}
+        {/* Brand name tile */}
         <div className="relative w-full h-44 mb-4 flex items-center justify-center bg-brand-border/30 overflow-hidden">
-          {product.isLogo && product.image ? (
-            <div className="relative w-40 h-28">
-              <Image
-                src={product.image}
-                alt={product.brand}
-                fill
-                className="object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ filter: 'brightness(0) invert(1)' }}
-              />
+          <div className="text-center">
+            <div
+              className="font-black opacity-45 group-hover:opacity-80 transition-opacity duration-300"
+              style={{
+                fontFamily: 'var(--font-bebas), Impact, sans-serif',
+                fontSize: 'clamp(2.5rem, 8vw, 4rem)',
+                color: product.accent,
+                letterSpacing: '-0.02em',
+                textShadow: `0 0 20px ${product.accent}30`,
+              }}
+            >
+              {product.brand.toUpperCase()}
             </div>
-          ) : (
-            <div className="text-center">
-              <div
-                className="font-black opacity-45 group-hover:opacity-80 transition-opacity duration-300"
-                style={{
-                  fontFamily: 'var(--font-bebas), Impact, sans-serif',
-                  fontSize: 'clamp(2.5rem, 8vw, 4rem)',
-                  color: product.accent,
-                  letterSpacing: '-0.02em',
-                  textShadow: `0 0 20px ${product.accent}30`,
-                }}
-              >
-                {product.brand.toUpperCase()}
-              </div>
-              <div className="text-[11px] text-white/25 mt-1 tracking-[0.2em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
-                {product.category.toUpperCase()}
-              </div>
+            <div className="text-[11px] text-white/25 mt-1 tracking-[0.2em]" style={{ fontFamily: 'var(--font-mono), monospace' }}>
+              {product.category.toUpperCase()}
             </div>
-          )}
+          </div>
 
           {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-brand-surface/60 to-transparent pointer-events-none" />
